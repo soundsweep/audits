@@ -16,6 +16,7 @@ system, re-auditing it, or deciding how far to trust it.
 | Date | Target | Type | Focus | Outcome |
 |---|---|---|---|---|
 | 2026-12 | [zkSync Airbender (zkOS)](reviews/zksync-airbender-zkvm-soundness.md) | STARK/FRI RISC-V zkVM | proof-system soundness — can a prover verify a false execution? | Clean negative — 9 forge classes, each terminated at a named defense |
+| 2026-12 | [zkSync Airbender vs Intmax V3](reviews/kzg-vs-whir-onchain-verification.md) | comparative architecture review | the on-chain "last mile": KZG trusted setup vs transparent WHIR, and where a forge hides in each | Trade-off map; both sound as examined |
 
 ## Tooling
 
