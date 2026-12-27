@@ -19,6 +19,7 @@ system, re-auditing it, or deciding how far to trust it.
 | 2026-12 | [zkSync Airbender vs Intmax V3](reviews/kzg-vs-whir-onchain-verification.md) | comparative architecture review | the on-chain "last mile": KZG trusted setup vs transparent WHIR, and where a forge hides in each | Trade-off map; both sound as examined |
 | 2026-12 | [Salvium](reviews/salvium-ringct-conservation.md) | RingCT conservation (Monero/Haven-lineage) | can value be minted past the balance check? | Latent, non-exploitable — a conservation path safe only by an upstream type gate; one-line hardening fix |
 | 2026-12 | [Monero FCMP++](reviews/fcmp-plus-plus-migration-doublespend.md) | ring→FCMP++ migration safety | can the migration double-spend across schemes, or spend an output you don't own? | Clean negative — double-spend seam closed at 3 independent layers, torsion defended twice; residual = formal proof soundness |
+| 2026-12 | [OpenVM (Axiom)](reviews/openvm-post-audit-delta-soundness.md) | SWIRL zkVM — post-audit-delta review | on a zkVM already 8×-audited and partly Lean-proven, does the *recently-changed* surface still hold, and are its fixes complete? | Clean negative (scoped) — fixes verified complete, incl. a proof that the pairing patch's subfield check is cryptographically *sufficient*, not just present |
 
 ## Tooling
 
@@ -40,6 +41,10 @@ Breadth across the areas where deep soundness work is scarce:
   conservation.
 - **Bitcoin / BitVM** — circuit soundness and value-binding in BitVM-style
   bridges.
+- **Hardened & formally-verified targets** — differential *post-audit-delta*
+  review and fix-completeness analysis: using a shipped audit report plus a
+  release-to-release diff to isolate the unreviewed surface, and interrogating
+  each patch for the cryptographic question its syntax alone doesn't answer.
 
 ## Notes
 
