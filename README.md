@@ -11,6 +11,14 @@ mechanism rather than at a shrug. The write-ups are maps of *where the
 soundness lives*, which is the artifact worth having whether you are extending a
 system, re-auditing it, or deciding how far to trust it.
 
+## Work with me
+
+Available for independent, fixed-scope soundness reviews: zkVM proof systems,
+AIR constraint systems, cryptographic protocol correctness, and post-audit-delta
+/ fix-completeness reviews. See **[ENGAGEMENTS.md](ENGAGEMENTS.md)** for scope,
+method, and deliverables, or open an
+**[audit inquiry](https://github.com/soundsweep/audits/issues/new?template=audit-inquiry.yml)**.
+
 ## Reviews
 
 | Date | Target | Type | Focus | Outcome |

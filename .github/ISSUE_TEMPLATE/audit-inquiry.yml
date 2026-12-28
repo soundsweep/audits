@@ -1,0 +1,69 @@
+name: Audit inquiry
+description: Request a scoped soundness review or security audit
+title: "[Audit inquiry] <project> — <scope>"
+labels: ["audit-inquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for considering an independent review. Please share enough detail
+        to scope the work. Do not include secrets or vulnerability details here;
+        if the inquiry is sensitive, open a minimal issue and ask for a private
+        channel.
+  - type: input
+    id: project
+    attributes:
+      label: Project
+      placeholder: Project or protocol name
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: Repository / commit
+      placeholder: https://github.com/org/repo at commit/tag
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Surface to review
+      description: Subsystems, files, proof systems, or bug classes you care about.
+      placeholder: e.g. AIR constraint system, verifier, transcript, wrapper, bridge circuit...
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and prior work
+      description: Existing audits, known issues, threat model notes, deadlines.
+  - type: dropdown
+    id: shape
+    attributes:
+      label: Engagement shape
+      options:
+        - Fixed-scope review
+        - Post-audit delta / fix-completeness
+        - Under-constraint sweep (zkuc)
+        - Time-boxed retainer
+        - Contest preparation / second review
+        - Not sure yet
+    validations:
+      required: true
+  - type: input
+    id: timeline
+    attributes:
+      label: Target timeline
+      placeholder: e.g. start within 2 weeks, report in 10 days
+  - type: input
+    id: budget
+    attributes:
+      label: Budget range (optional)
+      placeholder: Optional; helps match scope to effort
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Publication
+      options:
+        - label: Private report only (default)
+        - label: Public write-up acceptable after remediation
