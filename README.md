@@ -28,6 +28,7 @@ method, and deliverables, or open an
 | 2026-12 | [Salvium](reviews/salvium-ringct-conservation.md) | RingCT conservation (Monero/Haven-lineage) | can value be minted past the balance check? | Latent, non-exploitable — a conservation path safe only by an upstream type gate; one-line hardening fix |
 | 2026-12 | [Monero FCMP++](reviews/fcmp-plus-plus-migration-doublespend.md) | ring→FCMP++ migration safety | can the migration double-spend across schemes, or spend an output you don't own? | Clean negative — double-spend seam closed at 3 independent layers, torsion defended twice; residual = formal proof soundness |
 | 2026-12 | [OpenVM (Axiom)](reviews/openvm-post-audit-delta-soundness.md) | SWIRL zkVM — post-audit-delta review | on a zkVM already 8×-audited and partly Lean-proven, does the *recently-changed* surface still hold, and are its fixes complete? | Clean negative (scoped) — fixes verified complete, incl. a proof that the pairing patch's subfield check is cryptographically *sufficient*, not just present |
+| 2026-12 | [Monero fork family](reviews/monero-fork-family-patchgap.md) | patch-gap / fix-completeness sweep across 8 CryptoNote chains + 2 HW wallets | which of upstream's already-shipped fixes is each child still missing, and does a child's divergence re-open a closed bug class? | Verified gap matrix; one unported consensus fix reported (Beldex); HW wallets clean by architecture |
 
 ## Tooling
 
@@ -49,6 +50,9 @@ Breadth across the areas where deep soundness work is scarce:
   conservation.
 - **Bitcoin / BitVM** — circuit soundness and value-binding in BitVM-style
   bridges.
+- **Ecosystem-wide patch-gap mapping** — tracking a parent's shipped security
+  fixes across its forks and reimplementations, verified at the function level
+  and tied to concrete impact.
 - **Hardened & formally-verified targets** — differential *post-audit-delta*
   review and fix-completeness analysis: using a shipped audit report plus a
   release-to-release diff to isolate the unreviewed surface, and interrogating
