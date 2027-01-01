@@ -1,7 +1,8 @@
 # Security audits & soundness reviews
 
 Independent security research by **soundsweep**, focused on **zero-knowledge /
-zkVM soundness** and cryptographic-protocol correctness.
+zkVM soundness**, cryptographic-protocol correctness, and **execution-backed
+adversarial review of on-chain protocol invariants**.
 
 The method is the same across every entry: take an explicit threat model, form
 one concrete attack hypothesis per systemic class, and drive each to a
@@ -29,6 +30,7 @@ method, and deliverables, or open an
 | 2026-12 | [Monero FCMP++](reviews/fcmp-plus-plus-migration-doublespend.md) | ring→FCMP++ migration safety | can the migration double-spend across schemes, or spend an output you don't own? | Clean negative — double-spend seam closed at 3 independent layers, torsion defended twice; residual = formal proof soundness |
 | 2026-12 | [OpenVM (Axiom)](reviews/openvm-post-audit-delta-soundness.md) | SWIRL zkVM — post-audit-delta review | on a zkVM already 8×-audited and partly Lean-proven, does the *recently-changed* surface still hold, and are its fixes complete? | Clean negative (scoped) — fixes verified complete, incl. a proof that the pairing patch's subfield check is cryptographically *sufficient*, not just present |
 | 2026-12 | [Monero fork family](reviews/monero-fork-family-patchgap.md) | patch-gap / fix-completeness sweep across 8 CryptoNote chains + 2 HW wallets | which of upstream's already-shipped fixes is each child still missing, and does a child's divergence re-open a closed bug class? | Verified gap matrix; one unported consensus fix reported (Beldex); HW wallets clean by architecture |
+| 2027-01 | [Zest Protocol V2](reviews/zest-v2-liquidation-bounds.md) | Clarity lending protocol (Stacks) | liquidation economics — can a liquidator extract more than the configured penalty? | Clean negative — 4 simnet attacks bounded: premium ≤ 10%, over-ask capped, healthy positions rejected, repeats do not compound |
 
 ## Tooling
 
@@ -57,6 +59,10 @@ Breadth across the areas where deep soundness work is scarce:
   review and fix-completeness analysis: using a shipped audit report plus a
   release-to-release diff to isolate the unreviewed surface, and interrogating
   each patch for the cryptographic question its syntax alone doesn't answer.
+- **DeFi / lending protocol invariants** — execution-backed adversarial tests
+  of liquidation math: penalty bounds, over-liquidation caps, health checks,
+  and repeated-call compounding, run in the protocol's own local simnet
+  (Clarity / Stacks; example: Zest V2).
 
 ## Notes
 

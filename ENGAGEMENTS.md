@@ -25,6 +25,10 @@ mechanism that defends it.
   whether each fix is complete and whether a sibling was missed.
 - **Differential fuzzing and adversarial test harnesses** — interpreter vs
   compiled-path oracles, structured grammar fuzzing, regression tests.
+- **DeFi / lending protocol invariants** — liquidation curves and penalty
+  bounds, over-liquidation caps, health checks, and repeated-call compounding,
+  attacked through the protocol's own simnet harness or a custom one
+  (Clarity / Stacks; example: Zest V2).
 
 ## Method and deliverables
 
